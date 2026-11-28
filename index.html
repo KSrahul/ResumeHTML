@@ -50,6 +50,30 @@
             color: #444;
         }
 
+        /* "View Projects" next to each job title: a small pill so it clearly
+           looks clickable. The print setting keeps its colours in the PDF. */
+        .project-cta {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 10px;
+            border: 1px solid #4ac7fa;
+            border-radius: 999px;
+            background: #eaf8ff;
+            color: #0b7fb3;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            vertical-align: middle;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* The portfolio link looks like the rest of the contact line, but stays clickable in the PDF. */
+        .meta a {
+            color: inherit;
+            text-decoration: none;
+        }
+
         section {
             margin-bottom: 26px;
         }
@@ -94,7 +118,7 @@
             font-size: 13.5px;
             /* color: #343333; */
             color: #111;
-            margin-top: 2px;
+            margin-top: 4px;
             font-size: 16px;
         }
 
@@ -125,23 +149,80 @@
         }
 
         /* === UPDATED SECTIONS ONLY === */
+        /* Skills: each group is a small block with its name on top and every
+           skill as its own tag, so they're easy to scan. The six groups sit in
+           two rows of three, so the group names in each row start on the same
+           line and the columns line up with Education below. */
         .skills-grid {
             display: grid;
-            grid-template-columns: 180px 1fr;
-            row-gap: 6px;
-            column-gap: 12px;
-            font-size: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px 32px;
         }
 
-        .edu-grid {
-            color: #676767;
+        .skill-label {
             margin-bottom: 6px;
-            font-size: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #111;
         }
 
-        .edu-grid:first-of-type {
-            color: black;
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tags span {
+            padding: 3px 10px;
+            border: 1px solid #e3e6ea;
+            border-radius: 6px;
+            background: #f5f7f9;
+            font-size: 14px;
+            color: #2b2b2b;
+            white-space: nowrap;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Lets the Skills layout react to the page's own width (also in the PDF). */
+        .page {
+            container-type: inline-size;
+        }
+
+        /* On a narrower page, three rows of two, still lined up. */
+        @container (max-width: 1000px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* On a very narrow page, one group per row. */
+        @container (max-width: 640px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Education: the entries side by side across the page. As many fit per
+           row as there's room for, and a line is never split in the middle. */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 12px 32px;
+        }
+
+        .edu-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #111;
+            white-space: nowrap;
+        }
+
+        .edu-detail {
+            margin-top: 2px;
             font-size: 16px;
+            color: #3c3a3a;
+            white-space: nowrap;
         }
 
         /* Projects */
@@ -178,9 +259,11 @@
             max-width: 100%;
             margin: 4px 0;
         }
+
         .nameSill {
-    font-size: 16px;
-}
+            line-height: 1.45;
+            color: #3c3a3a;
+        }
     </style>
 </head>
 
@@ -188,148 +271,186 @@
     <div class="page">
         <header class="header">
             <h1>Rahul Alam</h1>
-            <div class="meta"> rahul.alam9873@gmail.com · +91-9873364404 · linkedin.com/in/rahulalam </div>
+            <div class="meta"> rahul.alam9873@gmail.com · +91-9873364404 · linkedin.com/in/rahulalam · <a
+                    href="https://rahulalam.dev">rahulalam.dev</a> </div>
             <div class="headTitle">Senior Frontend Engineer</div>
         </header>
         <section>
             <h2>Professional Summary</h2>
             <!-- <div class="summary"> Experienced in UI/UX and frontend development with <b>8+ years</b> of experience, specializing in modernizing, migrating, revamping, and  large-scale web applications from scratch using React and Next.js-15 with headless architecture and REST APIs to deliver scalable, high-performance user experiences.</div> -->
-             <div>Frontend Engineer with 9 years of experience building web applications from scratch, leading platform modernization, migration, and revamp projects using <b>React</b> and <b>Next.js 15</b>. Strong expertise in headless architecture, REST API integration, scalable frontend system design, performance optimization, and product-focused development.</div>
+            <div>Frontend Engineer with 9+ years of experience building web applications from scratch, leading platform
+                modernization, migration, and revamp projects using <b>React</b> and <b>Next.js 16</b>. Strong expertise
+                in headless architecture, REST API integration, scalable frontend system design, performance
+                optimization, and product-focused development.</div>
         </section>
         <section>
             <h2>Experience</h2>
-            <!-- SNAPDEAL (UNCHANGED CONTENT) -->
+            <!-- SNAPDEAL -->
             <div class="role">
                 <div class="role-header">
                     <div>
                         <div class="company-name">Snapdeal (AceVector Group) · Gurgaon, India</div>
-                        <div class="role-title">Frontend Engineer</div>
+                        <div class="role-title">Frontend Engineer <a class="project-cta"
+                                href="https://rahulalam.dev/experience/snapdeal">View Projects ↗</a></div>
                     </div> <span>Sep 2025 – Present</span>
                 </div>
                 <ul>
-                    <!-- <li>Leading the Ad-Tech platform and its admin panel, handling UI/UX, frontend development, and deployments across Staging, Pre-Production, and Production environments using Jenkins.</li> -->
-                     <li>Lead the frontend engineering for the AdOps and Ad-Tech platforms, owning frontend architecture, UI implementation, and deployments across Staging, Pre-Production, and Production environments using Jenkins.</li>
-
-                    <!-- <li>Independently led the complete frontend redevelopment from scratch Revamp, and <b>Migrated</b> from a
-                        monolithic architecture (Ember.js / jQuery / Java system) <b>to</b> React, Next.js-15, and TypeScript, using RSC (Server Component), CSR,
-                            SSG, and SSR, and successfully deployed it on production resulting in a
-                        standalone <b>headless</b> architecture with REST APIs. </li> -->
-                        <!-- <li>Independently led the complete frontend redevelopment for the Ad-Tech platform from scratch, redesigned and <b>migrated</b> from a monolithic architecture (Ember.js / jQuery / Java system) to React, Next.js 15, and TypeScript using RSC (Server Components), CSR, SSG, and SSR, and successfully deployed it to production, resulting in a standalone <b>headless</b> architecture with REST APIs.</li> -->
-                        <!-- <li>Independently led the complete frontend redevelopment of the Ad-Tech platform from scratch, redesigning and migrating it from a monolithic architecture (Ember.js / jQuery / Java) to React, Next.js 15, and TypeScript using RSC (Server Components), CSR, SSG, and SSR, and successfully deployed it to production, resulting in a standalone headless architecture supported by REST APIs.</li> -->
-                         <li>Independently redesigned and migrated the Ads platforms from a legacy monolithic architecture previously built with Ember.js, AngularJS, and Java to a modern headless architecture using React, Next.js 15, and TypeScript. Implemented SSR, SSG, RSC, and CSR, integrated REST APIs, and successfully deployed them to production as headless frontend applications.</li>
-                    <li>Post-migration, improved Core Web Vitals score from <b> ~32% to 90%+</b> (Lighthouse, <a style="color: unset;"
-                            href="https://ksrahul.github.io/project_links/scoreAdTech.jpeg">Link</a>), delivering a faster, smoother, and easier-to-use platform that significantly increased adoption among sellers and business teams.</li>
-                        <li>Built seller-facing features for ad campaign creation, management, and KPI tracking (Clicks, Impressions, Conversions, Sales, Spend, and ROI) using Recharts for data visualization, implemented TanStack Virtual to efficiently render thousands of products across multiple pages, integrated Razorpay for payments, and delivered features across the end-to-end Ad-Tech platform.</li>
-                        <li> Implemented micro-frontend architecture to build new features and components using React with Vite within the legacy Ads Operations Portal, making business operations easier and more digitized.</li>
-                    <!-- <li>Built seller-facing features to create ad campaigns and track performance metrics (Clicks,
-                        Impressions, Conversions, Sales, Spend, ROI) <b>using Recharts</b>, and integrated
-                        <b>Razorpay</b> for payments. </li> -->
-                    <li>Designed and built custom, reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) along with custom hooks for reusable logic (e.g., data fetching for SSR/RSC and CSR), reducing dependency on external libraries, and more
-                        control over the codebase.</li>
-                        <!-- <li>Managing deployments across Staging,
-                            Pre-Production, and <b>Production</b> using Jenkins.</b> </li> -->
-                    <!-- <li>Work closely with UI/UX Designers, Product, Backend, and Business teams.  -->
-                        <li>Work closely with UI/UX designers to translate design-to-code with pixel-perfect execution, aligned with Product Managers on feature requirements and product growth initiatives, integrated APIs with Backend teams, and worked with Business leaders and the CPTO to resolve seller pain points and improve overall platform usability.</li>
-                    <!-- <li>Work closely with UI/UX designers to translate design-to-code with pixel-perfect
-                            execution and production-ready interfaces, aligned with Product managers on feature requirements and product growth discussions, integrated services with Backend teams, and partnered with
-                        Business leadership and the CPTO to resolve seller pain points and improve overall
-                        usability. </li> -->
-                    <!-- | Project <a href="https://ksrahul.github.io/project_links/ampersand.html">Link</a> -->
-                    <!-- </li> -->
+                    <li>Lead frontend engineering for the Seller Panel, Ad-Tech and AdOps platforms, owning frontend
+                        architecture, UI implementation and deployments across Staging, Pre-Production and Production
+                        environments using Jenkins.</li>
+                    <li>Independently migrated, revamped and rebuilt 3 legacy monolithic apps (Ember.js, AngularJS,
+                        Java), 10–15
+                        years old, from scratch as headless frontends on React, Next.js 16 and TypeScript, in about two
+                        months each, using SSR, SSG, RSC and CSR with REST API integration.</li>
+                    <li>Post-migration, raised the Lighthouse performance score from <b>~32 to 97+</b>, delivering
+                        faster
+                        load times and smoother interactions that significantly increased adoption among sellers,
+                        especially new sellers, and business teams.</li>
+                    <li>Built seller-facing features for ad campaign creation, management and KPI tracking (Clicks,
+                        Impressions, Conversions, Sales, Spend, ROI) using Recharts, rendered thousands of products
+                        smoothly with TanStack Virtual, and integrated Razorpay so sellers pay for their ads online.
+                    </li>
+                    <li>Added in-app notifications that quickly tell sellers when an order is received, cancelled or
+                        returned, and made the Seller Panel easy to use on desktop, the mobile site and as a PWA.</li>
+                    <li>Strengthened frontend security with HSTS, CSP, clickjacking protection, secure cookies and XSS
+                        prevention, and worked with backend teams on API design, including a BFF pattern and custom
+                        tokenization.</li>
+                    <li>Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, moving
+                        internal campaign operations from manual to digital so business teams run and track them in one
+                        place.</li>
+                    <li>Designed reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) and
+                        custom
+                        hooks for data fetching across SSR/RSC and CSR, reducing dependency on external libraries and
+                        giving more control over the codebase.</li>
+                    <li>Work closely with UI/UX designers on pixel-perfect design-to-code, Product Managers on
+                        requirements and growth, DevOps on frontend DNS and Jenkins pipelines, and business leaders and
+                        the CPTO to resolve seller pain points and improve overall platform usability.</li>
                 </ul>
             </div>
-            <!-- EAZYDINER (UNCHANGED CONTENT) -->
+            <!-- EAZYDINER -->
             <div class="role">
                 <div class="role-header">
                     <div>
                         <div class="company-name">EazyDiner · Gurgaon, India</div>
-                        <div class="role-title">Frontend Developer</div>
+                        <div class="role-title">Frontend Engineer <a class="project-cta"
+                                href="https://rahulalam.dev/experience/eazydiner">View Projects ↗</a></div>
                     </div> <span>Oct 2019 – Sep 2025</span>
                 </div>
                 <ul>
-                    <li>Led the development of eazydiner.com, built from scratch across web and mobile
-                            (m-Site) using React and Next.js-12, with a strong emphasis on SEO, mobile
-                        performance, including Schema implementation, Meta optimization, page-level enhancements,
-                        and UI rendering strategies. </li>
-                    <li> Owned and delivered multiple platforms, including postcardresorts for hotel
-                        bookings and LiveTable for restaurant owners to manage bookings, deals, and operations;
-                        also built and delivered a white-label quick dining booking platform for Axis Bank
-                        and IndusInd Bank across web and m-Site
-                        <!-- with API integrations implemented using PHP in a Laravel environment. --> </li>
-                    <li>Independently migrated and successfully deployed the frontend of the eazydiner.com from a
-                        monolithic PHP/Laravel/jQuery system to React & Next.js-12 using SSR/SSG/CSR, building
-                        a standalone, headless frontend with REST APIs. <a
-                            href="https://www.eazydiner.com/">Link</a> </li>
-                    <li>Implemented SEO and security enhancements (CSP, HSTS, Schema, Meta Tags), improved
-                        Core Web Vitals from <b>~21% to 65%+</b> on Google PageSpeed.</li>
-                    <li>Post-migration, page speed, SEO and performance improvements increased search visibility and boosted
-                        website bookings by <b>55%+</b></li></b> </li>
-                    <li>Integrated payment gateways (JusPay – India, Telr – Dubai) and analytics tools
-                        (WebEngage, Google Tag Manager, Microsoft Clarity, Google Search Console) to monitor user
-                            behavior and guide product improvements. </li>
-                    <li>Created, custom and reusable component such as Popup, Tabs, Accordion, SelectBox,
-                        Inputs, etc.. to reduce the dependency of on third-party libraries </li>
-                        <li>Conducted code reviews for interns and junior developers, focused on best practices, code reusability, maintainability, and production-ready releases.</li>
-                        <!-- <li>Collaborated with <b>Marketing teams</b> to analyze user behavior using WebEngage and Microsoft Clarity; worked with <b>SEO teams</b> to monitor indexing issues, search performance, organic traffic and overall site performance using Google Search Console; partnered with <b>UI/UX</b> teams to translate design flows into production-ready interfaces; and collaborated with <b>Backend teams</b> on API requirements.</li> -->
-                         <li>Collaborated with Product Managers to drive booking growth across web and mSite; worked with Marketing teams to analyze user behavior using WebEngage and Microsoft Clarity; partnered with SEO teams to monitor site performance and organic traffic using Google Search Console; translated designs with UI/UX teams into production-ready interfaces; and collaborated with Backend teams on API requirements.</li>
-                    <!-- <li>Collaborate with <b>Backend teams</b> on API requirements, worked with <b>Marketing teams</b> to
-                        analyze user behavior and support business decisions using WebEngage and Microsoft Clarity,
-                        aligned with <b>SEO teams</b> on keyword analysis using Google Search Console to guide frontend
-                        features and UI rendering strategies, and worked with <b>UI/UX teams</b> to review design flows
-                        and translate visual designs into production-ready code. </li> -->
-                        <li>Project <a href="https://ksrahul.github.io/project_links/eazydiner.html">Link</a></li>
-                    <!-- <li>Coordinated with <b>Backend teams</b> to support API integrations; <b>Marketing teams</b> to                        improve bookings and retention through targeted campaigns; used Microsoft Clarity to understand                        user actions and challenges on the eazydiner website and support data-driven business decisions;                        and worked with <b>SEO teams</b> to optimize organic traffic using Google Search Console. |                        Project <a href="https://www.eazydiner.com/">Link</a></li> -->
+                    <li>Led frontend development of eazydiner.com from scratch across web and mobile site (m&#8209;Site)
+                        using
+                        React and Next.js 12, with a strong focus on SEO, mobile performance, Schema, meta optimization
+                        and page-level rendering strategies.</li>
+                    <li>Independently migrated and deployed the eazydiner.com frontend from a monolithic
+                        PHP/Laravel/jQuery system to React and Next.js 12, building a standalone headless frontend using
+                        SSR, SSG and CSR with REST APIs.</li>
+                    <li>Post-migration, faster pages, better SEO and stronger performance increased search visibility
+                        and
+                        boosted website bookings by <b>55%+</b>.</li>
+                    <li>Implemented SEO and security enhancements (Schema, meta tags, CSP, HSTS) and improved Core Web
+                        Vitals from <b>~21% to 65%+</b> on Google PageSpeed.</li>
+                    <li>Owned and delivered multiple platforms: Postcard Resorts for online hotel bookings, Livetable
+                        for
+                        restaurant owners to manage bookings, deals and daily operations, and a white-label quick dining
+                        booking platform for Axis Bank and IndusInd Bank on web and m&#8209;Site.</li>
+                    <li>Integrated payment gateways (JusPay in India, Telr in Dubai) and analytics tools (WebEngage,
+                        Google Tag Manager, Microsoft Clarity, Google Search Console) to monitor user behavior and guide
+                        product improvements.</li>
+                    <li>Built reusable components (Popups, Tabs, Accordions, Select Boxes, Inputs) to reduce third-party
+                        dependencies, and deployed releases using Jenkins and ArgoCD.</li>
+                    <li>Conducted code reviews for interns and junior developers, focusing on best practices, code
+                        reusability, maintainability and production-ready releases.</li>
+                    <li>Collaborated with Product Managers on booking growth, Marketing teams on user behavior using
+                        WebEngage and Clarity, SEO teams on organic traffic using Search Console, UI/UX teams on
+                        production-ready interfaces, and Backend teams on API requirements.</li>
                 </ul>
             </div>
+            <!-- AMPERSAND -->
             <div class="role">
                 <div class="role-header">
                     <div>
                         <div class="company-name">Ampersand Design · Gurgaon, India</div>
-                        <div class="role-title">UI Developer</div>
+                        <div class="role-title">Frontend Engineer <a class="project-cta"
+                                href="https://rahulalam.dev/experience/ampersand">View Projects ↗</a></div>
                     </div> <span>Oct 2017 – Sep 2019</span>
                 </div>
                 <ul>
-                    <li>Worked as a UI Developer building responsive, production-ready websites using using frontend
-                        technology and Php/WordPress</li>
-                    <li>Collaborated closely with UI/UX and design teams to translate visual designs into clean,
-                        interactive user interfaces.</li>
-                    <li>Customized and developed WordPress themes using PHP to meet specific client and business
-                            requirements.</li>
-                    <li>Worked directly with external clients and at client locations to deliver internal
-                        and customer-facing projects, including brand and marketing websites for <b>Max Life Insurance</b>,
-                            TQIW, LivFin, and TrueMe, ensuring performance and design accuracy. | Project <a
-                            href="https://ksrahul.github.io/project_links/ampersand.html">Link</a> </li>
+                    <li>Built responsive, production-ready brand and marketing websites for clients including <b>Max
+                            Life
+                            Insurance, SBI Card</b>, TQIW, LivFin and TrueMe.</li>
+                    <li>Developed custom WordPress themes in PHP, turning UI/UX designs into clean, interactive
+                        interfaces.</li>
+                    <li>Worked directly with clients, including at their offices, to deliver sites with accurate design
+                        and strong performance.</li>
                 </ul>
             </div>
         </section>
         <section>
             <h2>Skills</h2>
             <div class="skills-grid">
-                <div class="company-name">Frontend:</div>
-                <div class="nameSill">React, Next.js 15, JavaScript, HTML, CSS, SCSS, jQuery, TypeScript, Ant Design (Antd), Recharts, TanStack Virtual, Jest</div>
-                <div class="company-name">Analytics:</div>
-                <div class="nameSill">WebEngage, Microsoft Clarity, Google Search Console, Google Tag Manager (GTM)</div>
-                <div class="company-name">Design Tools:</div>
-                <div class="nameSill">Figma, Zeplin</div>
-                <div class="company-name">Deployment:</div>
-                <div class="nameSill">Jenkins, ArgoCD</div>
-                <div class="company-name">AI Tools:</div>
-                <div class="nameSill">Cursor, Kiro(AWS)</div>
-                <div class="company-name">Version Control:</div>
-                <div class="nameSill">Git</div>
-                <div class="company-name">CMS:</div>
-                <div class="nameSill">WordPress</div>
-                <div class="company-name">Backend (APIs):</div>
-                <div class="nameSill">Php/Laravel (Intermediate)</div>
+                <!-- Row 1 -->
+                <div class="skill-group">
+                    <div class="skill-label">Frontend</div>
+                    <div class="skill-tags">
+                        <span>React</span><span>Next.js 16</span><span>TypeScript</span><span>JavaScript</span>
+                        <span>HTML</span><span>CSS</span><span>SCSS</span><span>jQuery</span>
+                        <span>Ant Design</span><span>Recharts</span><span>TanStack Query</span>
+                        <span>TanStack Virtual</span><span>Context API</span><span>Jest</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label">Architecture &amp; Performance</div>
+                    <div class="skill-tags">
+                        <span>Headless architecture</span><span>Micro-frontends</span><span>REST API integration</span>
+                        <span>SSR / SSG / RSC / CSR</span><span>Core Web Vitals</span><span>Lighthouse</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label">Analytics</div>
+                    <div class="skill-tags">
+                        <span>WebEngage</span><span>Microsoft Clarity</span><span>Google Search Console</span>
+                        <span>Google Tag Manager</span>
+                    </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="skill-group">
+                    <div class="skill-label">Deployment &amp; Tools</div>
+                    <div class="skill-tags">
+                        <span>Git</span><span>Jenkins</span><span>ArgoCD</span><span>WordPress</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label">Frontend Security</div>
+                    <div class="skill-tags">
+                        <span>HSTS</span><span>CSP</span><span>Clickjacking protection</span>
+                        <span>HttpOnly and secure cookies</span><span>XSS prevention</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label">Design &amp; AI Tools</div>
+                    <div class="skill-tags">
+                        <span>Figma</span><span>Zeplin</span><span>Cursor</span><span>Kiro (AWS)</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section>
             <h2>Education</h2>
-            <div class="edu-grid"> <span>Bachelor of Computer Applications ·</span> <span>Subharti University ·
-                    2021–2024</span> </div>
-            <div class="edu-grid"> <span>12th ·</span> <span>Madurai Kamaraj University · 2015–2016</span> </div>
-            <div class="edu-grid"> <span>10th ·</span> <span>Madurai Kamaraj University · 2013–2014</span> </div>
+            <div class="edu-grid">
+                <div class="edu-item">
+                    <div class="edu-name">Bachelor of Computer Applications</div>
+                    <div class="edu-detail">Subharti University · 2021 – 2024</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-name">12th</div>
+                    <div class="edu-detail">Madurai Kamaraj University · 2015 – 2016</div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-name">10th</div>
+                    <div class="edu-detail">Madurai Kamaraj University · 2013 – 2014</div>
+                </div>
+            </div>
         </section>
 
     </div>
