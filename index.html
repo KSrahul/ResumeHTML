@@ -149,19 +149,30 @@
         }
 
         /* === UPDATED SECTIONS ONLY === */
-        /* Skills: each group is a small block with its name on top and every
-           skill as its own tag, so they're easy to scan. The six groups sit in
-           two rows of three, so the group names in each row start on the same
-           line and the columns line up with Education below. */
+
+        /* Skills: one row per group. The group name sits in a fixed left
+           column, and its skills run across the rest of the line, so there
+           are no empty gaps. A thin line separates the rows. */
         .skills-grid {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-group {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px 32px;
+            grid-template-columns: 210px 1fr;
+            gap: 16px;
+            align-items: baseline;
+            padding: 7px 0;
+            border-bottom: 0.5px solid #eceef1;
+        }
+
+        .skill-group:last-child {
+            border-bottom: none;
         }
 
         .skill-label {
-            margin-bottom: 6px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             color: #111;
         }
@@ -172,13 +183,11 @@
             gap: 6px;
         }
 
-        /* Each skill as a small light box. The print setting keeps the
-           background in the PDF. */
         .skill-tags span {
             padding: 3px 10px;
             border: 0.5px solid #e3e6ea;
             border-radius: 6px;
-            background: #fafafa;;
+            background: #fafafa;
             font-size: 14px;
             color: #2b2b2b;
             white-space: nowrap;
@@ -186,31 +195,25 @@
             print-color-adjust: exact;
         }
 
-        /* Lets the Skills layout react to the page's own width (also in the PDF). */
         .page {
             container-type: inline-size;
         }
 
-        /* On a narrower page, three rows of two, still lined up. */
-        @container (max-width: 1000px) {
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* On a very narrow page, one group per row. */
+        /* On a narrow page the group name goes above its skills. */
         @container (max-width: 640px) {
-            .skills-grid {
+            .skill-group {
                 grid-template-columns: 1fr;
+                gap: 6px;
             }
         }
 
-        /* Education: the entries side by side across the page. As many fit per
-           row as there's room for, and a line is never split in the middle. */
-        .edu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 12px 32px;
+        /* Education: the degree on the left and the university and years on
+           the same line, like the Skills rows. */
+        .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 16px;
         }
 
         .edu-name {
@@ -221,7 +224,6 @@
         }
 
         .edu-detail {
-            margin-top: 2px;
             font-size: 16px;
             color: #3c3a3a;
             white-space: nowrap;
@@ -280,7 +282,8 @@
         <section>
             <h2>Professional Summary</h2>
             <!-- <div class="summary"> Experienced in UI/UX and frontend development with <b>8+ years</b> of experience, specializing in modernizing, migrating, revamping, and  large-scale web applications from scratch using React and Next.js-15 with headless architecture and REST APIs to deliver scalable, high-performance user experiences.</div> -->
-            <div>Senior Frontend Engineer with 9+ years of experience building web applications from scratch, leading platform
+            <div>Senior Frontend Engineer with 9+ years of experience building web applications from scratch, leading
+                platform
                 modernization, migration, and revamp projects using <b>React</b> and <b>Next.js 16</b>. Strong expertise
                 in headless architecture, REST API integration, scalable frontend system design, performance
                 optimization, and product-focused development.</div>
@@ -390,7 +393,6 @@
         <section>
             <h2>Skills</h2>
             <div class="skills-grid">
-                <!-- Row 1 -->
                 <div class="skill-group">
                     <div class="skill-label">Frontend</div>
                     <div class="skill-tags">
@@ -408,24 +410,23 @@
                     </div>
                 </div>
                 <div class="skill-group">
+                    <div class="skill-label">Frontend Security</div>
+                    <div class="skill-tags">
+                        <span>HSTS</span><span>CSP</span><span>Clickjacking protection</span>
+                        <span>HttpOnly and secure cookies</span><span>XSS prevention</span>
+                    </div>
+                </div>
+                <div class="skill-group">
                     <div class="skill-label">Analytics</div>
                     <div class="skill-tags">
                         <span>WebEngage</span><span>Microsoft Clarity</span><span>Google Search Console</span>
                         <span>Google Tag Manager</span>
                     </div>
                 </div>
-                <!-- Row 2 -->
                 <div class="skill-group">
                     <div class="skill-label">Deployment &amp; Tools</div>
                     <div class="skill-tags">
                         <span>Git</span><span>Jenkins</span><span>ArgoCD</span><span>WordPress</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-label">Frontend Security</div>
-                    <div class="skill-tags">
-                        <span>HSTS</span><span>CSP</span><span>Clickjacking protection</span>
-                        <span>HttpOnly and secure cookies</span><span>XSS prevention</span>
                     </div>
                 </div>
                 <div class="skill-group">
@@ -443,14 +444,6 @@
                 <div class="edu-item">
                     <div class="edu-name">Bachelor of Computer Applications</div>
                     <div class="edu-detail">Subharti University · 2021 – 2024</div>
-                </div>
-                <div class="edu-item">
-                    <div class="edu-name">12th</div>
-                    <div class="edu-detail">Madurai Kamaraj University · 2015 – 2016</div>
-                </div>
-                <div class="edu-item">
-                    <div class="edu-name">10th</div>
-                    <div class="edu-detail">Madurai Kamaraj University · 2013 – 2014</div>
                 </div>
             </div>
         </section>
