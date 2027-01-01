@@ -24,6 +24,9 @@
 
         .headline {
             text-align: justify;
+            /* The last line is stretched too, so it ends at the same right edge
+               as the line above ("initiatives"). */
+            text-align-last: justify;
         }
 
         .page {
@@ -208,6 +211,15 @@
             container-type: inline-size;
         }
 
+        /* On screen the page is always as wide as it is in a 1440px window, so
+           every line wraps the same way on any bigger window. */
+        @media screen {
+            .page {
+                width: 1362px;
+                margin: auto;
+            }
+        }
+
         /* On a narrow page the group name goes above its skills. */
         @container (max-width: 640px) {
             .skill-group {
@@ -386,47 +398,50 @@
                         using
                         React and Next.js 12, including payments and analytics, with a strong focus on SEO, mobile
                         performance,
-                        Schema, meta optimization and page-level rendering strategies for faster pages.</li>
+                        Schema, meta optimization and page-level rendering strategies for faster web pages.</li>
                     <li>Led the migration and deployment of the eazydiner.com frontend from a monolithic
                         PHP/Laravel/jQuery
                         system to React and Next.js 12, building a standalone headless frontend using SSR, SSG and CSR
                         with REST
-                        APIs, while keeping all existing SEO rankings, bookings and revenue safe.</li>
+                        APIs, while keeping all existing SEO rankings, daily bookings and all revenue safe.</li>
                     <li><b>Post-migration</b>, the app became a separate, self-contained frontend with independent
-                        releases, and much easier day-to-day updates, and bug fixes; SEO and security upgrades (Schema,
+                        releases, and much faster, easier day-to-day updates, and bug fixes; SEO and security upgrades
+                        (Schema,
                         meta tags, CSP, HSTS) raised Lighthouse from ~21 to 96+, bringing 73% of new users from search
                         and growing monthly web bookings by 68%+ (from ~₹5.4L to ~₹9.07L), while making the mobile site
                         look and feel like the EazyDiner native mobile app.</li>
-                    <li>Owned and delivered multiple production platforms: Postcard Resorts for online hotel bookings,
+                    <li>Owned and delivered multiple production platforms: Postcard Resorts for online hotel room
+                        bookings,
                         Livetable
                         for restaurant owners to manage bookings, deals and daily operations, and a white-label quick
                         dining booking
-                        platform for Axis Bank and IndusInd Bank on both web and m&#8209;Site.</li>
+                        platform for Axis Bank and IndusInd Bank on both the web and m&#8209;Site.</li>
                     <li>Delivered the white-label dining portals for Axis Bank and IndusInd Bank on a tight one-week
                         deadline,
                         building the Laravel APIs and PHP routes that feed the frontend and hosting each portal on its
                         own
-                        subdomain, so bank employees across India book restaurant tables online for dining out.</li>
+                        subdomain, so bank employees across India can book restaurant tables online for dining out.</li>
                     <li>Integrated payment gateways (JusPay in India, Telr in Dubai) and analytics tools (WebEngage,
                         Google Tag
                         Manager, Microsoft Clarity, Google Search Console) to monitor user behavior and guide product
                         improvements,
-                        so marketing and SEO teams decide with real data on users and traffic.</li>
+                        so the marketing and SEO teams decide with real data on users and web traffic.</li>
                     <li>Built reusable components (Popups, Tabs, Accordions, Select Boxes) with Jest unit tests, set up
                         Husky hooks for formatting, commit messages, ESLint and tests, deployed releases using Jenkins
-                        and ArgoCD, and reviewed code for interns and junior developers on best practices.</li>
+                        and ArgoCD, and reviewed code for interns and junior developers on all frontend best practices.
+                    </li>
                     <li>Collaborated closely with Product Managers on booking growth, Marketing teams on user behavior
                         using
                         WebEngage and Clarity, SEO teams on organic traffic using Search Console, UI/UX teams on
                         production-ready
-                        interfaces, and Backend teams on API requirements and integrations.</li>
+                        interfaces, and the Backend teams on API requirements and integrations.</li>
                 </ul>
             </div>
             <!-- AMPERSAND -->
             <div class="role">
                 <div class="role-header">
                     <div>
-                        <div class="company-name">Ampersand Design · Gurgaon, India</div>
+                        <div class="company-name">Ampersand Design (Techequity) · Gurgaon, India</div>
                         <div class="role-title">Frontend Developer <a target="_blank" class="project-cta"
                                 href="https://rahulalam.dev/experience/ampersand">View Projects ↗</a></div>
                     </div> <span>Oct 2017 – Sep 2019</span>
@@ -436,17 +451,18 @@
                             Life
                             Insurance, SBI Card</b>, TQIW, LivFin, TrueMe and Suket&nbsp;Dhir, turning each UI/UX design
                         into a clean,
-                        interactive page, pixel-perfect to its mockup, with the same brand look on every screen size.
+                        interactive page, pixel-perfect to its mockup, with the same brand look across every screen
+                        size.
                     </li>
                     <li>Worked closely with the UI/UX and design teams to turn visual designs into clean, interactive
                         interfaces, and
                         developed custom WordPress themes in PHP, made for each client's brand, content and business
-                        needs, so client teams can easily update their own site content through WordPress.</li>
+                        needs, so client teams can easily update their own website content through WordPress.</li>
                     <li>Worked directly with clients, including at their offices, on both internal and customer-facing
                         projects, and checked every site for performance and design accuracy before it went live, so
                         each client
                         launched with
-                        accurate design, strong performance and a site that matched its design.</li>
+                        fully accurate design, strong performance and a site that matched its final design.</li>
                 </ul>
             </div>
         </section>
